@@ -1,4 +1,18 @@
 {
     "python.analysis.autoImportCompletions": true,
-    "python.analysis.languageServerMode": "default"
+    "python.analysis.languageServerMode": "default",
+    "python.terminal.useEnvFile": true,
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5434,
+            "askForPassword": true,
+            "driver": "PostgreSQL",
+            "name": "job_tracker",
+            "database": "jobtracker_db",
+            "username": "qbi"
+        }
+    ]
 }
