@@ -5,8 +5,12 @@ from typing import Annotated
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text
 from app.db.session import get_db
+from app.api import auth
+from scalar_fastapi import add_scalar_reference, Theme
 
 app = FastAPI(title=settings.app_name)
+
+app.include_router(auth.router)
 
 @app.get("/")
 async def home():
@@ -32,3 +36,11 @@ async def show_time(now: Annotated[str, Depends(get_time)]):
 @app.get("/greeting")
 async def greeting(now: Annotated[str, Depends(get_time)]):
     return {"message": f"Hello, it is {now}"}
+
+
+add_scalar_reference(
+    app,
+    route="/scalar",
+    theme=Theme.BLUE_PLANET, 
+    dark_mode=True
+)
