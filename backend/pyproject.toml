@@ -9,6 +9,7 @@ dependencies = [
     "asyncpg>=0.32.0",
     "fastapi[standard]>=0.162.2",
     "pwdlib[argon,argon2]>=0.4.2",
+    "pyjwt>=2.15.1",
     "scalar-fastapi>=1.10.0",
     "sqlalchemy[asyncio]>=2.1.8",
 ]
